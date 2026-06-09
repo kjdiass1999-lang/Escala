@@ -1,0 +1,21 @@
+.menu-topo{
+    background:#2d3436;
+    padding:15px;
+    border-radius:8px;
+    margin-bottom:25px;
+}
+
+.menu-topo a{
+    color:white;
+    text-decoration:none;
+    margin-right:20px;
+    font-weight:bold;
+}
+
+.menu-topo a:hover{
+    color:#00b894;
+}
+
+body{
+    background:rgb(50, 58, 80) !important;
+}
