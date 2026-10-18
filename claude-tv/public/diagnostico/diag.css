@@ -1,0 +1,85 @@
+body {
+  margin: 0;
+  background: #05080c;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 20px;
+}
+
+#pagina {
+  padding: 16px 24px 40px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 1.5em;
+}
+
+h2 {
+  margin: 24px 0 8px;
+  font-size: 1.2em;
+}
+
+.intro,
+.dica {
+  color: #c6ccd4;
+}
+
+.status {
+  padding: 10px 14px;
+  border-left: 6px solid #f5c542;
+  background: #2a2412;
+  font-weight: bold;
+}
+
+.status.ok {
+  border-left-color: #46a758;
+  background: #12261a;
+}
+
+.status.falha {
+  border-left-color: #e5484d;
+  background: #2c1517;
+}
+
+.agente {
+  color: #8cc8ff;
+  font-size: 0.85em;
+  word-wrap: break-word;
+}
+
+.botao {
+  display: inline-block;
+  margin: 8px 12px 0 0;
+  padding: 8px 18px;
+  border: 3px solid #3a4858;
+  border-radius: 8px;
+}
+
+.foco {
+  border-color: #ffd400;
+  background: #3a3510;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85em;
+}
+
+.tabela th,
+.tabela td {
+  padding: 5px 8px;
+  border-bottom: 1px solid #233040;
+  text-align: left;
+  vertical-align: top;
+  word-wrap: break-word;
+}
+
+.tabela tr.ok td {
+  color: #9be6a5;
+}
+
+.tabela tr.falha td {
+  color: #ffb3b5;
+}

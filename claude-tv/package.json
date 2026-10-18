@@ -1,0 +1,25 @@
+{
+  "name": "claude-tv",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Assistente de TV acionado por voz no celular, usando a API do Claude.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test",
+    "avaliar": "node scripts/avaliar-intencoes.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.135.0",
+    "@fastify/rate-limit": "^11.2.1",
+    "@fastify/static": "^10.1.6",
+    "fastify": "^5.12.7"
+  },
+  "devDependencies": {
+    "acorn": "^8.19.0"
+  }
+}

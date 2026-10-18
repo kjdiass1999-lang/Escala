@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0f14">
+<title>Claude TV — Controle</title>
+<link rel="stylesheet" href="controle.css">
+</head>
+<body>
+<main class="app">
+  <header class="topo">
+    <h1>Claude TV</h1>
+    <span id="selo" class="selo" hidden></span>
+  </header>
+
+  <section id="tela-acesso" hidden>
+    <h2>Código de acesso</h2>
+    <p>Digite o valor de <code>ACCESS_TOKEN</code> do arquivo <code>.env</code> do computador. Ele fica salvo só neste celular.</p>
+    <form id="form-acesso">
+      <label for="campo-acesso">Código</label>
+      <input id="campo-acesso" type="password" autocomplete="current-password" required>
+      <button type="submit">Entrar</button>
+    </form>
+    <p id="erro-acesso" class="erro" role="alert"></p>
+  </section>
+
+  <section id="tela-principal" hidden>
+    <div id="avisos"></div>
+
+    <button id="botao-falar" class="botao-falar" type="button" aria-pressed="false">
+      <span class="icone-mic" aria-hidden="true"></span>
+      <span id="rotulo-falar">Pressione para falar</span>
+    </button>
+    <p id="estado-mic" class="estado-mic" aria-live="polite">Microfone desligado</p>
+
+    <form id="form-comando" class="form-comando">
+      <label for="campo-comando">Comando</label>
+      <textarea id="campo-comando" rows="2" placeholder="Ou digite aqui (também dá para usar o microfone do teclado)"></textarea>
+      <button type="submit" id="botao-enviar">Enviar</button>
+    </form>
+
+    <article id="resposta" class="cartao" hidden aria-live="polite">
+      <p class="rotulo">Você disse</p>
+      <p id="resp-transcricao" class="transcricao"></p>
+      <p class="rotulo">Resposta</p>
+      <p id="resp-texto" class="resposta-texto"></p>
+      <p id="resp-acao" class="acao" hidden></p>
+      <div id="resp-confirmacao" class="confirmacao" hidden>
+        <p id="resp-confirmacao-texto"></p>
+        <button id="botao-confirmar" type="button">Confirmar</button>
+        <button id="botao-cancelar" type="button" class="secundario">Cancelar</button>
+      </div>
+      <ul id="resp-exemplos" class="exemplos" hidden></ul>
+      <ol id="resp-resultados" class="resultados" hidden></ol>
+    </article>
+
+    <details class="secao">
+      <summary>Histórico</summary>
+      <p class="dica">Guardado só na memória do servidor; some quando ele reinicia.</p>
+      <ol id="historico" class="historico"></ol>
+      <button id="botao-limpar" type="button" class="secundario">Limpar histórico e tela da TV</button>
+    </details>
+
+    <details class="secao">
+      <summary>Parear uma TV</summary>
+      <form id="form-parear">
+        <label for="campo-codigo">Código de 6 dígitos mostrado na TV</label>
+        <input id="campo-codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="9" required>
+        <button type="submit">Parear</button>
+      </form>
+      <p id="msg-parear" role="status"></p>
+      <button id="botao-desparear" type="button" class="secundario">Desparear todas as TVs</button>
+    </details>
+
+    <footer class="rodape">
+      <p id="info-servidor"></p>
+      <p id="uso"></p>
+      <button id="botao-sair" type="button" class="link">Esquecer o código neste celular</button>
+    </footer>
+  </section>
+</main>
+<script src="controle.js"></script>
+</body>
+</html>

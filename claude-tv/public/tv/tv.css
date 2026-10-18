@@ -1,0 +1,228 @@
+/* Layout conservador para navegadores antigos de TV: só blocos e posicionamento absoluto,
+   sem flexbox nem grid. Tamanhos em em, a partir da fonte calculada em tv.js. */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #05080c;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  font-size: 24px;
+}
+
+p {
+  margin: 0;
+}
+
+.oculto {
+  display: none !important;
+}
+
+#tela {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+#topo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2.6em;
+  padding: 0 1.6em;
+  line-height: 2.6em;
+  background: #0d141c;
+  border-bottom: 0.1em solid #233040;
+}
+
+#marca {
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+.selo {
+  margin-left: 0.8em;
+  padding: 0.15em 0.6em;
+  border-radius: 0.3em;
+  background: #f5c542;
+  color: #1a1400;
+  font-size: 0.7em;
+  font-weight: bold;
+}
+
+#relogio {
+  float: right;
+  margin-left: 1.2em;
+  font-weight: bold;
+}
+
+.conexao {
+  float: right;
+  color: #b8c0ca;
+  font-size: 0.8em;
+}
+
+.conexao.ok {
+  color: #7ee08a;
+}
+
+.conexao.falha {
+  color: #ff9a9e;
+}
+
+.area {
+  position: absolute;
+  top: 3.4em;
+  right: 1.6em;
+  bottom: 4em;
+  left: 1.6em;
+  overflow: hidden;
+}
+
+.titulo {
+  margin-bottom: 0.6em;
+  font-size: 1.4em;
+  font-weight: bold;
+}
+
+.instrucao {
+  font-size: 1.1em;
+}
+
+.codigo {
+  margin: 0.4em 0;
+  color: #ffd400;
+  font-size: 4em;
+  font-weight: bold;
+  letter-spacing: 0.15em;
+}
+
+.dica {
+  margin-top: 0.6em;
+  color: #b8c0ca;
+}
+
+.estado {
+  margin-bottom: 0.6em;
+  color: #ffd400;
+  font-size: 1.1em;
+  font-weight: bold;
+}
+
+.estado-listening {
+  color: #ff6b70;
+}
+
+.estado-error {
+  color: #ff9a9e;
+}
+
+.transcricao {
+  margin-bottom: 0.7em;
+  color: #b8c0ca;
+  font-size: 1.1em;
+  font-style: italic;
+}
+
+.resposta {
+  max-height: 6.6em;
+  margin-bottom: 0.6em;
+  overflow: hidden;
+  font-size: 1.6em;
+  line-height: 1.3em;
+}
+
+.acao {
+  padding: 0.4em 0.6em;
+  border-left: 0.25em solid #f5c542;
+  background: #2a2412;
+}
+
+.exemplos {
+  margin: 0.6em 0 0;
+  padding-left: 1.2em;
+  font-size: 1.05em;
+}
+
+.exemplos li {
+  margin-bottom: 0.3em;
+}
+
+.resultados {
+  margin: 0.6em 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resultados li {
+  margin-bottom: 0.25em;
+  padding: 0.3em 0.6em;
+  border: 0.12em solid #1d2733;
+  border-radius: 0.3em;
+  background: #0f1720;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dominio {
+  margin-left: 0.6em;
+  color: #8cc8ff;
+  font-size: 0.85em;
+}
+
+.detalhe {
+  margin-top: 0.3em;
+  color: #8cc8ff;
+  font-size: 0.8em;
+  word-wrap: break-word;
+}
+
+.painel {
+  padding: 1em;
+  border: 0.12em solid #ffd400;
+  background: #0d141c;
+}
+
+#rodape {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2em;
+  padding: 0.6em 1.6em;
+  background: #0d141c;
+  border-top: 0.1em solid #233040;
+}
+
+.botao {
+  display: inline-block;
+  margin-right: 0.8em;
+  padding: 0.25em 0.9em;
+  border: 0.12em solid #3a4858;
+  border-radius: 0.3em;
+  line-height: 1.4em;
+}
+
+.foco {
+  border-color: #ffd400 !important;
+  background: #3a3510 !important;
+}
+
+.erro-js {
+  position: absolute;
+  right: 1.6em;
+  bottom: 4em;
+  left: 1.6em;
+  padding: 0.4em;
+  background: #5a1013;
+  font-size: 0.8em;
+}
