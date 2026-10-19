@@ -1,6 +1,6 @@
 # Matriz de capacidades
 
-> Atualizado em 18/10/2026. Atualize esta tabela a cada teste no aparelho e anote a evidência.
+> Atualizado em 19/10/2026. Atualize esta tabela a cada teste no aparelho e anote a evidência.
 
 ## Legenda
 
@@ -33,6 +33,11 @@ A coluna "PC" se refere ao Chromium automatizado no ambiente de desenvolvimento 
 | Instalar app próprio | 🟡 USB app test documentado; serviço de DRM de 2026 incerto | 🟡 ADB/APK documentado para Fire OS | n/a | n/a |
 | Abrir outros apps (YouTube etc.) por comando | ❌ sem método documentado para NetCast 4.5 (UDAP só 3.0/4.0) | ❓ provável via ADB; a testar | n/a | n/a |
 | Pesquisar dentro de outro app | ❌ | ❓ | n/a | n/a |
+| Netflix no sistema da TV | ❓ relatos de fim do app em TVs anteriores a 2015 (março/2026); conferir no menu de apps | 🟡 loja oficial | n/a | n/a |
+| Prime Video no sistema da TV | ❓ conferir no menu de apps | 🟡 já vem instalado | n/a | n/a |
+| HBO Max no sistema da TV | ❌ exige webOS 4.0+ | 🟡 loja oficial no Brasil | n/a | n/a |
+| Disney+ no sistema da TV | ❌ a LG informa que NetCast não é compatível | 🟡 loja oficial | n/a | n/a |
+| O Claude TV instalar apps de streaming | ❌ sem API no NetCast; a loja é a da própria TV | 🟡 abrir a página do app na loja oficial (link documentado pela Amazon); a instalação é confirmada pelo usuário na loja | n/a | n/a |
 | Rodar o backend Node.js no próprio aparelho | ❌ | ❓ não recomendado | ❌ | 🟡 (Linux ✅; Windows não testado) |
 | Boot de sistema pelo pendrive | ❌ | ❌ | n/a | n/a (só em PC com boot por USB) |
 | Executar `.html` ou `.exe` copiado no pendrive | ❌ o USB da TV é para mídia e firmware | ❌ | n/a | n/a |
@@ -42,6 +47,8 @@ A coluna "PC" se refere ao Chromium automatizado no ambiente de desenvolvimento 
 | Capacidade | Status | Como foi verificado |
 |---|---|---|
 | Receber comandos autenticados do celular | ✅ | Testes automatizados (`test/server.test.js`) e Chromium. |
+| Receber comandos da TV pareada (cartões de sugestão) | ✅ | `test/server.test.js` e Chromium. Confirmar ações continua exclusivo do celular. |
+| Tela da TV no estilo Fire TV (menu, destaque, fileiras, foco pelo controle) | ✅ no Chromium | Teste automatizado com teclado; falta testar na LG. |
 | Interpretar com o Claude em JSON estruturado | 🟡 | Testado com respostas simuladas no formato documentado da API. **Falta rodar com uma chave real** (`npm run avaliar -- --confirmar`). |
 | Validar intenções, campos e tamanhos | ✅ | `test/catalog.test.js`. |
 | Erros claros: chave ausente, API fora do ar, timeout, JSON inválido, limite excedido | ✅ | `test/server.test.js`, `test/interpreter.test.js`. |

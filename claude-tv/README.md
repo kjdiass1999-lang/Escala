@@ -1,8 +1,12 @@
 # Claude TV
 
-Assistente de TV em português: você fala no celular, o Claude entende o pedido, e a resposta aparece na
-TV. Pesquisa na web, busca vídeos e responde perguntas. Abrir apps da TV só será possível quando houver um
-método comprovado no aparelho.
+Assistente de TV em português que roda dentro do sistema da TV: você fala no celular (ou escolhe um
+cartão com o controle), o Claude entende o pedido e a resposta aparece na TV. Pesquisa na web, busca
+vídeos e responde perguntas. A interface da TV se inspira na do Fire TV, sem copiar código dele.
+
+Netflix, Prime Video, HBO Max e Disney+ não podem ser instalados nem abertos pelo Claude TV no sistema
+da LG 39LB5800 (detalhes em [compatibilidade-lg.md](docs/compatibilidade-lg.md#apps-de-streaming-no-sistema-desta-tv)).
+Para eles, use o Fire TV Stick na entrada HDMI.
 
 > **Estado em 18/10/2026:** o núcleo (celular, servidor, Claude, pesquisa e tela da TV) está pronto e
 > testado no computador de desenvolvimento, com respostas simuladas da API. **Ainda não foi testado na
@@ -21,7 +25,7 @@ Documentação da Fase 0:
 | Parte | Endereço | O que faz |
 |---|---|---|
 | Celular | `/controle/` | Botão "Pressione para falar", envio de comandos, confirmação de ações, pareamento da TV. |
-| TV | `/tv/` | Mostra o estado, o que você falou, a resposta e as fontes. Navegação por setas, OK e Voltar. |
+| TV | `/tv/` | Interface no estilo Fire TV: menu no topo, resposta do Claude em destaque e fileiras de cartões (resultados, sugestões, apps de streaming). Tudo pelo controle remoto. |
 | Diagnóstico | `/diagnostico/` | Testa o navegador do aparelho e salva um relatório no PC. |
 | Servidor | PC Windows | Guarda a chave da API, fala com o Claude, valida tudo e controla custos. |
 
@@ -90,8 +94,12 @@ Documentação da Fase 0:
    - "Quero ver vídeos de receita de bolo de cenoura"
    - "Quem foi Santos Dumont?"
    - "Abra o YouTube" (por enquanto o Claude TV explica que ainda não há método comprovado)
-5. **Na TV:** setas para navegar, OK para escolher, Voltar para limpar a tela. O botão "Diagnóstico" abre a
-   página de testes.
+5. **Na TV:** setas para navegar entre o menu e as fileiras, OK para escolher, Voltar para limpar a tela
+   ou fechar uma janela.
+   - **Sugestões:** cada cartão envia um comando pronto pela própria TV (gasta API como um comando falado).
+   - **Resultados:** as fontes da última pesquisa; o OK mostra o endereço (o link clicável fica no celular).
+   - **Apps de streaming:** cada cartão explica onde assistir aquele app.
+   - **Menu do topo:** Início, Ajuda e Diagnóstico (página de testes do navegador).
 
 Antes de tudo, rode o roteiro de teste na TV: [compatibilidade-lg.md, seção 5](docs/compatibilidade-lg.md).
 
@@ -158,7 +166,8 @@ Cuidados:
 ## Segurança e privacidade
 
 - O celular se autentica com o `ACCESS_TOKEN`; a TV, com um cookie `HttpOnly` recebido no pareamento.
-  "Desparear todas as TVs" (no celular) invalida os cookies.
+  "Desparear todas as TVs" (no celular) invalida os cookies. A TV pareada pode enviar comandos (cartões de
+  sugestão), sujeitos aos mesmos limites; confirmar ações com efeito é sempre no celular.
 - Não abra portas do roteador para a internet. O Claude TV foi feito para a rede de casa.
 - O servidor não recebe nem guarda áudio: o reconhecimento de voz é feito pelo navegador do celular (no
   Chrome, pelo serviço de voz do Google). O servidor só recebe o texto.

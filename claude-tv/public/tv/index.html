@@ -10,46 +10,56 @@
 <div id="tela">
   <div id="topo">
     <span id="marca">Claude TV</span>
+    <span id="menu">
+      <span class="menu-item" data-acao="inicio">Início</span>
+      <span class="menu-item" data-acao="ajuda">Ajuda</span>
+      <span class="menu-item" data-acao="diagnostico">Diagnóstico</span>
+    </span>
     <span id="selo-demo" class="selo oculto">MODO DEMONSTRAÇÃO</span>
     <span id="relogio"></span>
     <span id="conexao" class="conexao">conectando…</span>
   </div>
 
-  <div id="pareamento" class="area oculto">
-    <p class="titulo">Parear esta TV</p>
-    <p class="instrucao">No celular, abra o Claude TV, toque em <b>Parear uma TV</b> e digite:</p>
-    <p id="codigo" class="codigo">...</p>
-    <p id="pareamento-status" class="dica"></p>
+  <div id="voz" class="voz oculto"><span class="voz-mic"></span><span id="voz-texto">Ouvindo…</span></div>
+
+  <div id="palco">
+    <div id="pareamento" class="oculto">
+      <p class="titulo">Parear esta TV</p>
+      <p class="instrucao">No celular, abra o Claude TV, toque em <b>Parear uma TV</b> e digite:</p>
+      <p id="codigo" class="codigo">...</p>
+      <p id="pareamento-status" class="dica"></p>
+    </div>
+
+    <div id="conteudo" class="oculto">
+      <div id="destaque">
+        <p id="estado" class="estado">Pronto</p>
+        <p id="transcricao" class="transcricao"></p>
+        <p id="resposta" class="resposta"></p>
+        <p id="exemplos" class="exemplos oculto"></p>
+        <p id="acao" class="acao oculto"></p>
+      </div>
+      <div id="fileira-resultados" class="fileira oculto">
+        <p class="fileira-titulo">Resultados</p>
+        <div id="cartoes-resultados" class="cartoes"></div>
+      </div>
+      <div id="fileira-sugestoes" class="fileira">
+        <p class="fileira-titulo">Sugestões</p>
+        <div id="cartoes-sugestoes" class="cartoes"></div>
+      </div>
+      <div id="fileira-apps" class="fileira">
+        <p class="fileira-titulo">Apps de streaming</p>
+        <div id="cartoes-apps" class="cartoes"></div>
+      </div>
+    </div>
   </div>
 
-  <div id="principal" class="area oculto">
-    <p id="estado" class="estado">Pronto</p>
-    <p id="transcricao" class="transcricao"></p>
-    <p id="resposta" class="resposta"></p>
-    <p id="acao" class="acao oculto"></p>
-    <ul id="exemplos" class="exemplos oculto"></ul>
-    <ul id="resultados" class="resultados oculto"></ul>
-    <p id="detalhe" class="detalhe oculto"></p>
-  </div>
-
-  <div id="ajuda" class="area painel oculto">
-    <p class="titulo">Como usar</p>
-    <p>Fale pelo celular. Exemplos:</p>
-    <ul class="exemplos">
-      <li>“Pesquise as notícias de hoje”</li>
-      <li>“Quero ver vídeos de receita de bolo”</li>
-      <li>“Quem foi Santos Dumont?”</li>
-    </ul>
-    <p class="dica">Controle remoto: setas para navegar, OK para escolher, Voltar para limpar a tela ou fechar esta ajuda.</p>
+  <div id="painel" class="painel oculto">
+    <p id="painel-titulo" class="painel-titulo"></p>
+    <p id="painel-texto" class="painel-texto"></p>
+    <p class="dica">OK ou Voltar para fechar</p>
   </div>
 
   <p id="erro-js" class="erro-js oculto"></p>
-
-  <div id="rodape">
-    <span class="botao" data-acao="limpar">Limpar tela</span>
-    <span class="botao" data-acao="ajuda">Ajuda</span>
-    <span class="botao" data-acao="diagnostico">Diagnóstico</span>
-  </div>
 </div>
 <script src="tv.js"></script>
 </body>

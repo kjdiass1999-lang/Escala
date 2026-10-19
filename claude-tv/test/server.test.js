@@ -270,6 +270,39 @@ test('pareamento da TV: código aprovado pelo celular vira cookie da tela', asyn
   assert.equal((await app.inject({ method: 'GET', url: '/api/state', headers: { cookie } })).statusCode, 401);
 });
 
+async function pairDisplay(app) {
+  const start = (await app.inject({ method: 'POST', url: '/api/pair/start' })).json();
+  await app.inject({ method: 'POST', url: '/api/pair/approve', headers: auth, payload: { code: start.code } });
+  const done = await app.inject({ method: 'POST', url: '/api/pair/status', payload: { pairingId: start.pairingId } });
+  return done.headers['set-cookie'].split(';')[0];
+}
+
+test('TV pareada envia comandos (sugestões), mas não confirma ações', async (t) => {
+  const { sdk } = fakeSdk([
+    textResponse(intent({ intent: 'help', speak_response: 'Posso ajudar.' })),
+    textResponse(intent({ intent: 'open_app', app_id: 'netflix' })),
+  ]);
+  const { adapter } = fakeAdapter({ ok: true });
+  const { app, cleanup } = await makeApp({ sdk, overrides: { platform: adapter } });
+  t.after(cleanup);
+
+  const cookie = await pairDisplay(app);
+  const fromTv = await command(app, 'O que você sabe fazer?', { cookie });
+  assert.equal(fromTv.statusCode, 200);
+  assert.equal(fromTv.json().intent.intent, 'help');
+
+  const pending = (await command(app, 'abre a netflix', { cookie })).json();
+  assert.equal(pending.result.status, 'needs_confirmation');
+  const confirmFromTv = await app.inject({
+    method: 'POST',
+    url: `/api/actions/${pending.result.pending.id}/confirm`,
+    headers: { cookie },
+  });
+  assert.equal(confirmFromTv.statusCode, 401, 'só o celular confirma ações');
+
+  assert.equal((await command(app, 'oi', { cookie: 'ctv_tela=token-inventado-1234567890' })).statusCode, 401);
+});
+
 test('long-polling: responde assim que o estado muda, ou ao fim da espera', async (t) => {
   const { app, services, cleanup } = await makeApp({ sdk: fakeSdk([]).sdk });
   t.after(cleanup);

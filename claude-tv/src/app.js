@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import Fastify from 'fastify';
+import Fastify, { LogController } from 'fastify';
 import rateLimit from '@fastify/rate-limit';
 import fastifyStatic from '@fastify/static';
 import { cleanText } from './actions/catalog.js';
@@ -52,7 +52,7 @@ export async function buildApp(config, services, options = {}) {
     logger: options.logger ?? { level: config.logLevel },
     // Sem uma linha de log por requisição: a TV consulta o servidor o tempo todo.
     // Os eventos importantes (comandos, erros, diagnósticos) são registrados nas rotas.
-    disableRequestLogging: true,
+    logController: new LogController({ disableRequestLogging: true }),
     bodyLimit: 32 * 1024,
     forceCloseConnections: true,
     ...(options.https ? { https: options.https } : {}),
@@ -63,6 +63,14 @@ export async function buildApp(config, services, options = {}) {
   const requirePhone = async (request) => {
     if (!isPhone(request)) {
       throw new AppError('unauthorized', 'Código de acesso inválido. Entre de novo no celular.', 401);
+    }
+  };
+  // Comandos podem vir do celular ou de uma TV pareada (cartões de sugestão).
+  // Confirmar ações com efeito continua sendo exclusivo do celular. A rota só aceita corpo JSON
+  // (objeto), então um formulário de outro site não consegue usar o cookie da TV para enviar comandos.
+  const requirePhoneOrDisplay = async (request) => {
+    if (!isPhone(request) && !isDisplay(request)) {
+      throw new AppError('unauthorized', 'Aparelho não autorizado. Entre com o código no celular ou pareie a TV.', 401);
     }
   };
 
@@ -167,7 +175,7 @@ export async function buildApp(config, services, options = {}) {
   app.post(
     '/api/command',
     {
-      preHandler: requirePhone,
+      preHandler: requirePhoneOrDisplay,
       config: { rateLimit: { max: config.rateLimitPerMinute, timeWindow: '1 minute' } },
       schema: {
         body: {
@@ -234,7 +242,13 @@ export async function buildApp(config, services, options = {}) {
       state.addHistory({ id, at: new Date().toISOString(), transcript: text, intent: intent.intent, response });
 
       request.log.info(
-        { intent: intent.intent, status: result.status, ms: Date.now() - started, ...(config.logTranscripts ? { text } : {}) },
+        {
+          intent: intent.intent,
+          status: result.status,
+          origem: isPhone(request) ? 'celular' : 'tv',
+          ms: Date.now() - started,
+          ...(config.logTranscripts ? { text } : {}),
+        },
         'comando processado',
       );
       return {

@@ -8,7 +8,7 @@ const APP_WORDS = {
   prime_video: ['prime video', 'amazon prime', 'prime'],
   globoplay: ['globoplay', 'globo play'],
   disney_plus: ['disney plus', 'disney'],
-  max: ['hbo max', 'hbo', 'max'],
+  hbo_max: ['hbo max', 'hbo', 'max'],
   spotify: ['spotify'],
 };
 

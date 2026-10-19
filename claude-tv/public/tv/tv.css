@@ -1,5 +1,6 @@
-/* Layout conservador para navegadores antigos de TV: só blocos e posicionamento absoluto,
-   sem flexbox nem grid. Tamanhos em em, a partir da fonte calculada em tv.js. */
+/* Visual inspirado na interface do Fire TV: menu no topo, destaque e fileiras de cartões.
+   Layout conservador para navegadores antigos de TV: blocos, inline-block e posicionamento
+   absoluto, sem flexbox nem grid. Tamanhos em em, a partir da fonte calculada em tv.js. */
 html,
 body {
   margin: 0;
@@ -31,6 +32,8 @@ p {
   left: 0;
 }
 
+/* --- Menu do topo --- */
+
 #topo {
   position: absolute;
   top: 0;
@@ -40,12 +43,29 @@ p {
   padding: 0 1.6em;
   line-height: 2.6em;
   background: #0d141c;
-  border-bottom: 0.1em solid #233040;
+  border-bottom: 0.08em solid #1d2733;
+  white-space: nowrap;
 }
 
 #marca {
-  font-size: 1.2em;
+  margin-right: 1.4em;
+  font-size: 1.15em;
   font-weight: bold;
+}
+
+.menu-item {
+  display: inline-block;
+  margin-right: 0.4em;
+  padding: 0 0.7em;
+  border-radius: 1em;
+  line-height: 1.7em;
+  color: #c6ccd4;
+  font-size: 0.9em;
+}
+
+.menu-item.foco {
+  background: #ffffff;
+  color: #05080c;
 }
 
 .selo {
@@ -54,7 +74,7 @@ p {
   border-radius: 0.3em;
   background: #f5c542;
   color: #1a1400;
-  font-size: 0.7em;
+  font-size: 0.65em;
   font-weight: bold;
 }
 
@@ -78,13 +98,58 @@ p {
   color: #ff9a9e;
 }
 
-.area {
+/* --- Indicador de voz (como o "ouvindo" do Fire TV) --- */
+
+.voz {
   position: absolute;
-  top: 3.4em;
-  right: 1.6em;
-  bottom: 4em;
-  left: 1.6em;
+  top: 3em;
+  left: 50%;
+  z-index: 5;
+  width: 12em;
+  margin-left: -6em;
+  padding: 0.4em 0;
+  border-radius: 1.2em;
+  background: #e5484d;
+  color: #ffffff;
+  font-weight: bold;
+  text-align: center;
+}
+
+.voz-mic {
+  display: inline-block;
+  width: 0.45em;
+  height: 0.75em;
+  margin-right: 0.5em;
+  border: 0.14em solid #ffffff;
+  border-radius: 0.4em;
+  vertical-align: -0.1em;
+}
+
+/* --- Área rolável --- */
+
+#palco {
+  position: absolute;
+  top: 2.7em;
+  right: 0;
+  bottom: 0;
+  left: 0;
   overflow: hidden;
+}
+
+#conteudo {
+  position: absolute;
+  top: 0;
+  right: 1.6em;
+  left: 1.6em;
+  -webkit-transition: top 0.2s ease-out;
+  transition: top 0.2s ease-out;
+}
+
+#pareamento {
+  position: absolute;
+  top: 1.2em;
+  right: 1.6em;
+  left: 1.6em;
 }
 
 .titulo {
@@ -110,11 +175,23 @@ p {
   color: #b8c0ca;
 }
 
+/* --- Destaque --- */
+
+#destaque {
+  margin-top: 0.8em;
+  padding: 0.7em 0.9em;
+  border-radius: 0.5em;
+  background: #0f1720;
+  border: 0.08em solid #1d2733;
+}
+
 .estado {
-  margin-bottom: 0.6em;
+  margin-bottom: 0.3em;
   color: #ffd400;
-  font-size: 1.1em;
+  font-size: 0.85em;
   font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .estado-listening {
@@ -126,102 +203,137 @@ p {
 }
 
 .transcricao {
-  margin-bottom: 0.7em;
+  margin-bottom: 0.3em;
   color: #b8c0ca;
-  font-size: 1.1em;
+  font-size: 0.95em;
   font-style: italic;
 }
 
 .resposta {
-  max-height: 6.6em;
-  margin-bottom: 0.6em;
+  max-height: 4.1em;
   overflow: hidden;
-  font-size: 1.6em;
-  line-height: 1.3em;
+  font-size: 1.35em;
+  line-height: 1.35em;
 }
 
-.acao {
-  padding: 0.4em 0.6em;
-  border-left: 0.25em solid #f5c542;
-  background: #2a2412;
+.resposta.boas-vindas {
+  color: #c6ccd4;
 }
 
 .exemplos {
-  margin: 0.6em 0 0;
-  padding-left: 1.2em;
-  font-size: 1.05em;
+  margin-top: 0.4em;
+  color: #c6ccd4;
+  font-size: 0.9em;
 }
 
-.exemplos li {
-  margin-bottom: 0.3em;
-}
-
-.resultados {
-  margin: 0.6em 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.resultados li {
-  margin-bottom: 0.25em;
+.acao {
+  margin-top: 0.5em;
   padding: 0.3em 0.6em;
-  border: 0.12em solid #1d2733;
-  border-radius: 0.3em;
-  background: #0f1720;
+  border-left: 0.25em solid #f5c542;
+  background: #2a2412;
+  font-size: 0.9em;
+}
+
+/* --- Fileiras de cartões --- */
+
+.fileira {
+  margin-top: 0.9em;
+}
+
+.fileira-titulo {
+  margin-bottom: 0.4em;
+  font-size: 1em;
+  font-weight: bold;
+}
+
+.cartoes {
+  height: 4.6em;
+  padding: 0.2em 0.3em;
+  white-space: nowrap;
+}
+
+.cartao {
+  display: inline-block;
+  position: relative;
+  width: 8.2em;
+  height: 4.2em;
+  margin-right: 0.7em;
   overflow: hidden;
+  border: 0.14em solid #1d2733;
+  border-radius: 0.45em;
+  background: #111a24;
+  vertical-align: top;
+  white-space: normal;
+  -webkit-transition: -webkit-transform 0.15s ease-out;
+  transition: transform 0.15s ease-out;
+}
+
+.cartao.foco {
+  border-color: #ffffff;
+  background: #1b2633;
+  -webkit-transform: scale(1.07);
+  transform: scale(1.07);
+}
+
+.faixa {
+  height: 0.35em;
+  background: #8cc8ff;
+}
+
+.cartao-titulo {
+  max-height: 2.5em;
+  margin: 0.45em 0.6em 0.2em;
+  overflow: hidden;
+  font-size: 0.95em;
+  font-weight: bold;
+  line-height: 1.25em;
+}
+
+.cartao-sub {
+  margin: 0 0.7em;
+  overflow: hidden;
+  color: #8cc8ff;
+  font-size: 0.7em;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
-.dominio {
-  margin-left: 0.6em;
-  color: #8cc8ff;
-  font-size: 0.85em;
-}
-
-.detalhe {
-  margin-top: 0.3em;
-  color: #8cc8ff;
-  font-size: 0.8em;
-  word-wrap: break-word;
-}
+/* --- Painel de informações --- */
 
 .painel {
-  padding: 1em;
-  border: 0.12em solid #ffd400;
-  background: #0d141c;
-}
-
-#rodape {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 2em;
-  padding: 0.6em 1.6em;
+  top: 50%;
+  left: 50%;
+  z-index: 10;
+  width: 30em;
+  margin: -6.5em 0 0 -16em;
+  padding: 1em 1.2em;
+  border: 0.12em solid #ffffff;
+  border-radius: 0.5em;
   background: #0d141c;
-  border-top: 0.1em solid #233040;
+  /* Escurece o resto da tela sem precisar de outro elemento. */
+  box-shadow: 0 0 0 100em rgba(0, 0, 0, 0.65);
 }
 
-.botao {
-  display: inline-block;
-  margin-right: 0.8em;
-  padding: 0.25em 0.9em;
-  border: 0.12em solid #3a4858;
-  border-radius: 0.3em;
+.painel-titulo {
+  margin-bottom: 0.5em;
+  font-size: 1.3em;
+  font-weight: bold;
+}
+
+.painel-texto {
+  font-size: 1em;
   line-height: 1.4em;
-}
-
-.foco {
-  border-color: #ffd400 !important;
-  background: #3a3510 !important;
+  white-space: pre-line;
+  word-wrap: break-word;
 }
 
 .erro-js {
   position: absolute;
   right: 1.6em;
-  bottom: 4em;
+  bottom: 0.6em;
   left: 1.6em;
+  z-index: 20;
   padding: 0.4em;
   background: #5a1013;
   font-size: 0.8em;

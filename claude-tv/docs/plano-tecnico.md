@@ -1,6 +1,7 @@
 # Plano técnico revisado
 
-> Atualizado em 18/10/2026, depois da pesquisa da Fase 0 (TV confirmada como **LG 39LB5800**).
+> Atualizado em 19/10/2026 (decisão sobre a interface). Primeira versão em 18/10/2026, depois da pesquisa
+> da Fase 0 (TV confirmada como **LG 39LB5800**).
 > Base: o roadmap original do Claude TV, ajustado ao que a documentação mostrou sobre o aparelho real.
 
 ## 1. Resumo das decisões
@@ -9,13 +10,19 @@
    web estão prontos e testados com respostas simuladas.
 2. **A tela da TV é uma página web conservadora** (ES5, `XMLHttpRequest`, sem frameworks, sem flexbox),
    para ter chance de rodar no navegador de 2014 da LG e rodar com folga no Fire TV.
-3. **A ordem de tentativa para a tela:**
-   - **A:** navegador da própria LG (zero instalação);
-   - **C:** navegador Silk do Fire TV que você já tem (plano B);
-   - **B:** app NetCast por USB, só se A falhar e o serviço da LG ainda existir.
-4. **Abrir apps (YouTube, Netflix...) fica fora até haver um método comprovado.** Na LG (NetCast 4.5) não
-   há método documentado. No Fire TV, o caminho provável é ADB a partir do PC, a testar na Fase 7.
-5. **Nada de compras agora.** O PC Windows roda o backend durante o protótipo.
+3. **O Claude TV roda dentro do sistema da LG** (decisão de 19/10/2026). Ordem de tentativa:
+   - **A:** navegador da própria LG (zero instalação), a testar já;
+   - **B:** app NetCast instalado pelo pendrive ("USB app test"), depois que a rota A funcionar e se o
+     serviço de empacotamento da LG ainda existir;
+   - **C:** navegador Silk do Fire TV, só como plano B para a tela.
+4. **A interface se inspira no Fire TV, sem copiar código:** menu no topo, área de destaque com a resposta
+   do Claude e fileiras de cartões (Resultados, Sugestões, Apps de streaming) percorridas pelas setas,
+   com o cartão em foco ampliado. Os cartões de sugestão enviam o comando pela própria TV.
+5. **Apps de streaming ficam no Fire TV.** No sistema da LG, o Claude TV não consegue instalar nem abrir
+   apps (não há API documentada no NetCast 4.5), e Disney+ e HBO Max nem existem para essa TV
+   (fontes em [compatibilidade-lg.md](compatibilidade-lg.md)). Os cartões de apps explicam onde assistir.
+   Abrir apps por comando de voz só será possível no Fire TV (Fase 7, a testar).
+6. **Nada de compras agora.** O PC Windows roda o backend durante o protótipo.
 
 ## 2. Arquitetura implementada
 
@@ -31,7 +38,7 @@
                                               ▼
                                ┌─────────────────────────────┐
                                │ TV: navegador da LG ou Silk │
-                               │ /tv/: só exibe, sem chave   │
+                               │ /tv/ (sem chave de API)     │
                                │ pareada por código + cookie │
                                └─────────────────────────────┘
 ```
@@ -70,9 +77,9 @@ Fluxo de um comando:
 | 0: descoberta da plataforma | **em andamento** | Documentação feita. Faltam as evidências do aparelho (foto, versões, diagnóstico). |
 | 1: núcleo móvel | **feito** | Falta testar no seu celular (microfone exige HTTPS). |
 | 2: backend e Claude | **feito** | Testado com respostas simuladas; falta rodar com a sua chave (`npm run avaliar`). |
-| 3: interface de TV | **feito** | Testada no Chromium; falta testar na LG e no Fire TV. |
+| 3: interface de TV | **feito** | Refeita em 19/10/2026 no estilo Fire TV. Testada no Chromium; falta testar na LG. |
 | 4: pesquisa web | **feito** | Falta testar com a chave real. |
-| 5: adaptador LG | condicional | Para só exibir (rota A), nenhum adaptador é necessário. Para abrir apps na LG, não há método documentado. |
+| 5: app na LG | próxima | Rota A não precisa de instalação. Para instalar pelo pendrive (rota B) é preciso conta de desenvolvedor LG e ler o SDK do NetCast (o site da LG está bloqueado no ambiente de desenvolvimento). Abrir apps na LG não tem método documentado. |
 | 6: adaptador Fire TV | condicional | Depende de confirmar Fire OS. Primeiro o Silk (sem instalar nada). |
 | 7: ações de apps | não iniciada | Candidato: ADB no Fire TV, com nomes de pacote lidos do aparelho. |
 | 8: TTS, histórico, acabamento | parcial | Histórico em memória (últimos 10) com botão de limpar. Sem TTS. |
@@ -137,5 +144,8 @@ Console da Anthropic**; o limite do Claude TV é uma estimativa local, não subs
    (custa poucos centavos de dólar).
 5. Se quiser o microfone do navegador do celular, configurar o HTTPS (README); senão, usar o ditado do
    teclado.
-6. Com os resultados, decidir a tela principal (LG ou Fire TV) e se vale testar a abertura de apps no
-   Fire TV (Fase 7).
+6. Se a tela funcionar no navegador da LG e você quiser instalar pelo pendrive (rota B): criar uma conta
+   de desenvolvedor LG e liberar o domínio `webostv.developer.lge.com` nas configurações de rede do
+   ambiente do Claude, para eu ler o SDK do NetCast e montar o pacote no formato oficial.
+7. Ligar o Fire TV Stick na LG para os apps de streaming e decidir se vale testar a abertura de apps por
+   voz nele (Fase 7).

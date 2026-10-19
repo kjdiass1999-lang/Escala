@@ -4,7 +4,7 @@
 > documentação indica e lista o que falta comprovar no aparelho. Nada aqui afirma que a TV roda o
 > Claude TV: isso só vale depois de um teste registrado na seção 7.
 >
-> Atualizado em 18/10/2026.
+> Atualizado em 19/10/2026.
 
 ## 1. Identificação do aparelho
 
@@ -107,6 +107,26 @@ Ver [compatibilidade-fire-tv.md](compatibilidade-fire-tv.md).
 | Copiar o sistema do Fire TV para a LG | Firmware proprietário, hardware diferente. |
 | Firmware de outro modelo, downgrade, menus de serviço | Risco de danificar a TV. A atualização por USB da LG é só para o firmware oficial do próprio modelo ([LG Brasil](https://www.lg.com/br/suporte/suporte-ao-producto/solucionar-problemas/help-library/cs-CT52001752-20155444912241/)). |
 | Aceitar aviso de "certificado inválido" no navegador da TV | Desliga a proteção do HTTPS. Se o HTTPS não funcionar, use HTTP só na rede de casa, com a TV apenas exibindo (sem chave de API). |
+| Rodar uma cópia do sistema do Fire TV na LG | O sistema é da Amazon e feito para o hardware do Fire TV. Decisão de 19/10/2026: o Claude TV se **inspira** na interface do Fire TV, sem copiar código. |
+
+### Apps de streaming no sistema desta TV
+
+O Claude TV roda dentro do sistema da LG como uma página (rota A) ou, no futuro, como app instalado
+pelo pendrive (rota B). Em nenhum dos dois casos ele consegue instalar ou abrir outros apps: o NetCast
+não oferece uma API documentada para isso, e os apps vêm da loja da própria TV. Além disso:
+
+| App | Situação nesta TV (NetCast, 2014) | Fonte |
+|---|---|---|
+| Disney+ | **Não existe.** A LG informa que o Disney+ exige webOS 3.0 ou mais novo (TVs de 2016 em diante) e que TVs com NetCast e o navegador da TV não são compatíveis. | [LG: Disney+](https://lg.com/us/support/disney-plus-lg-tv) |
+| HBO Max | **Não existe.** O app foi lançado para TVs LG com webOS 4.0 ou mais novo (modelos a partir de 2018). | [Next TV](https://nexttv.com/news/hbo-max-finally-gets-support-on-lg-smart-tvs), [Tom's Guide](https://www.tomsguide.com/news/hbo-max-lands-on-lg-tvs-more-than-a-year-after-launch) |
+| Netflix | **Provavelmente encerrado.** Há relatos de que a Netflix tirou o app de muitas TVs fabricadas antes de 2015 a partir de março de 2026, sem lista oficial publicada. Confira no menu de apps da TV. | [El Output](https://en.eloutput.com/news/sound-image/Netflix-stops-working-on-older-smart-TV-models/), [Lycamobile](https://www.lycamobile.it/blog/en/netflix-app-stop-working/) (terceiros) |
+| Prime Video | **Não verificado.** Confira no menu de apps da TV. | — |
+
+Nas duas rotas, o navegador antigo da TV também não roda os players web desses serviços.
+
+**Conclusão:** para Netflix, Prime Video, HBO Max e Disney+ nesta TV, o caminho é o Fire TV Stick na
+entrada HDMI, com os apps instalados pela loja oficial dele. A tela do Claude TV mostra isso no cartão
+de cada app ("Onde assistir"), em vez de fingir um botão de instalar.
 
 ## 4. Decisão atual
 
@@ -115,6 +135,11 @@ Ver [compatibilidade-fire-tv.md](compatibilidade-fire-tv.md).
 | A: navegador da LG | **a testar** | Abrir `/diagnostico/` e `/tv/` na TV (seção 5). |
 | B: USB app test | possível em tese; serviço incerto | Só se a rota A falhar e você quiser um app instalado. |
 | C: Fire TV Stick | provável | Confirmar Fire OS em Configurações → Minha Fire TV → Sobre. |
+
+**Decisão do usuário em 19/10/2026:** o Claude TV deve rodar **dentro do sistema da LG**, com interface e
+navegação inspiradas no Fire TV. Portanto a prioridade é a rota A (testar já) e depois a rota B
+(instalação pelo pendrive, se o serviço da LG ainda funcionar). O Fire TV fica como o lugar dos apps de
+streaming.
 
 Resultado da Fase 0 até agora: **limitado / em verificação**. A decisão final (viável, limitado ou não
 viável) depende do teste da seção 5.
@@ -136,7 +161,9 @@ preencha a tabela da seção 1 (Software Version, SDK Version, sufixo do modelo)
    "Enviar relatório de novo" com o OK. Aperte Voltar por último.
 5. Abra `http://IP-DO-PC:3000/tv/`. Deve aparecer um código de 6 dígitos. No celular, abra
    `http://IP-DO-PC:3000/controle/`, entre com o código de acesso, vá em "Parear uma TV" e digite o código.
-6. Mande um comando pelo celular (ex.: "o que você sabe fazer?") e veja se aparece na TV.
+6. Mande um comando pelo celular (ex.: "o que você sabe fazer?") e veja se aparece na TV. Depois,
+   com as setas do controle, escolha um cartão de "Sugestões" e aperte OK: o comando sai da própria TV.
+   Desça até "Apps de streaming" e abra um cartão para ver a janela de informações.
 7. Saia do navegador da TV e abra a página de novo: o pareamento deve continuar.
 
 **LG-3: HTTPS.** O diagnóstico testa sozinho:
@@ -172,6 +199,7 @@ Preencha a cada teste (fotos e relatórios em [evidencias/](evidencias/README.md
 | Data | Aparelho | Teste | Resultado | Evidência |
 |---|---|---|---|---|
 | 18/10/2026 | Chromium (PC de desenvolvimento, Linux) | Diagnóstico, pareamento, comandos em modo demonstração e navegação por teclado | Funcionou. **Não vale como teste da TV.** | Teste automatizado; ver [matriz-capacidades.md](matriz-capacidades.md) |
+| 19/10/2026 | Chromium (PC de desenvolvimento, Linux) | Nova tela no estilo Fire TV: menu, fileiras, rolagem, sugestões enviadas pela TV, janelas de informação, 720p e 1080p | Funcionou. **Não vale como teste da TV.** | Teste automatizado com teclado |
 | | LG 39LB5800 | Informações do produto (LG-0) | pendente | |
 | | LG 39LB5800 | Diagnóstico no navegador (LG-2/LG-3) | pendente | |
 | | LG 39LB5800 | Tela `/tv/` + pareamento + comando (LG-2) | pendente | |

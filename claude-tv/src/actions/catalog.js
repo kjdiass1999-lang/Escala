@@ -17,7 +17,7 @@ export const APPS = Object.freeze({
   prime_video: 'Prime Video',
   globoplay: 'Globoplay',
   disney_plus: 'Disney+',
-  max: 'Max',
+  hbo_max: 'HBO Max',
   spotify: 'Spotify',
 });
 
